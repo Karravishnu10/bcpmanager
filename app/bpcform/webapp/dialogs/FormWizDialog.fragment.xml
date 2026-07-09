@@ -1,0 +1,21 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+    xmlns:t="sap.ui.table">
+	<Dialog horizontalScrolling="true" showHeader="false" state="None" stretch="false" title="New Form Wizard" resizable="true"
+		draggable="true" type="Standard" verticalScrolling="true">
+		<content>
+            <VBox width="800px" height="500px">
+                <core:Fragment fragmentName="sce.bpcmanager.bpcform.fragments.AIWizard" type="XML" />
+                <core:Fragment fragmentName="sce.bpcmanager.bpcform.fragments.QuestionWizard" type="XML" />
+            </VBox>
+        </content>
+        <buttons>
+            <Button text="Reset" icon="sap-icon://refresh" type="Emphasized" press="$.sap.wizHelper.onResetWizard" class="sapUiSizeCompact" tooltip="Reset Wizard" />  
+            <Button text="Back" icon="sap-icon://navigation-left-arrow" type="Emphasized" press="$.sap.wizHelper.onPrevQuestion" visible="{wizDefaults>/showPrevButton}" class="sapUiSizeCompact" />
+            <!--Button text="Next" width="100px" icon="sap-icon://navigation-right-arrow" iconFirst="false" type="Neutral" press="$.sap.wizHelper.onNextQuestion" visible="{wizDefaults>/showNextButton}" class="sapUiSizeCompact" / -->
+            <Button text="Create Form" icon="sap-icon://create" type="Success" press="onCreateForm" visible="{wizDefaults>/showCreateButton}" class="sapUiSizeCompact" />
+            <Button text="Close" icon="sap-icon://decline" type="Negative" press="onCancelWizard" class="sapUiSizeCompact" />
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

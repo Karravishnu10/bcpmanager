@@ -1,0 +1,321 @@
+/* Enter your custom styles here */
+/* Enter your custom styles here */
+.sapUiBlockCellContent{
+    padding: 0px !important;
+}
+body{
+  margin-top: 0px !important;
+  margin-right: 0px !important;
+  margin-left: 0px !important;
+  margin-bottom: 0px !important;
+}
+.sectionTitle{
+	font-weight:bold;
+	background-color: #bad2e8 !important;
+	padding: 5px;
+}
+.bold{
+	font-weight: bold;
+}
+.keyCol{
+	font-weight: bold;
+}
+.chartContainer, .hdrContainer{
+	border: 1px solid #b2b2b2 !important;
+	border-radius: 5px !important;
+}
+.sapUiBlockLayoutSizeXL:not(.sapUiBlockLayoutKeepFontSize) .sapUiBlockCellContent {
+	padding: 10px !important;
+}
+.dimSelector{
+	border-radius: 5px !important;
+}
+/* Or specific direction hiding */
+.noScrollVBoxVertical {
+    overflow-y: hidden !important;
+}
+.spinOnce .v-plot-main{
+	animation: rotateOnce 0.8s ease-out;
+	transform-box: fill-box;
+	transform-origin: 50% 50%;
+}
+@keyframes rotateOnce{
+	from {transform: rotate(0deg);}
+	to {transform: rotate(360deg);}
+}
+.growOnce .v-plot-main{
+	transform-box: fill-box;
+	transform-origin: center bottom;
+	animation: barRise 0.8s ease-out forwards;
+}
+@keyframes barRise{
+	from { transform: scaleY(0);}
+	to   { transform: scaleY(1);}
+}
+.accordion{
+	font-size: 8 !important;
+	font-weight: bold !important;
+}
+.box{
+	border: 1px solid #b2b2b2 !important;
+}
+.treeFolder{
+	font-size:8;
+}
+.tileLayout {
+	float: left;
+}
+.treeItem{
+	font-size:8;
+}
+.invLabel{
+	font-weight:bold;
+	font-size:large;
+}
+.f4Label{
+	font-weight: bold;
+}
+.rdCorner{
+	border-radius: 5px !important;
+}
+.detContainer{
+	padding-top: 10px !important;
+}
+.dtlFont, .sapMLabel{
+	font-size:8 !important;
+}
+.hdrBox{
+	border-right: 1px solid #b2b2b2 !important;
+}
+.hrdBgClr {
+    background-color: #f0f2f5 !important;
+}
+.itemOD{
+	color:red !important;
+}
+.medFont{
+	font-size:8 !important;
+}
+.mrgnAlgn {
+    margin-left: 0 !important;
+}
+.pointer {
+	cursor: pointer;
+}
+.pnlHdr{
+	font-size:8 !important;	
+}
+.summHdr {
+    margin-right: 4px !important;
+}
+.sumItm{
+	margin-top: 2px !important;
+}
+.sumItmAlt{
+	margin-top: 2px !important;	
+	background-color: #f0f2f5 !important;	
+}
+.sapUiTableGroupIcon, .sapUiTableGroupIconOpen{
+	font-size: 1rem !important;
+	font-weight: bold !important;
+	/*color: #7390ab !important;*/
+	background-color: #7390ab !important;
+    color: white !important;
+}
+.sapMITBTextOnly .sapMITBText {
+	font-weight:bold !important;
+}
+.sapMTitleStyleAuto{
+	font-weight:bold !important;
+}
+/*Panel Header Text*/
+.sapMBarChild{
+	/*font-weight:bold !important;*/
+}
+.sapMPanelContent{
+	padding-left:0 !important;
+	padding-right:0 !important;
+}
+.sapMPanelExpandableIcon{
+	margin-left:0 !important;
+	margin-right:0 !important;
+}
+.sapUiTableGroupHeader{
+	background-color: #7390ab !important;
+}
+.sapUiTableGroupIcon::after{
+	box-shadow:none !important;
+}
+.sapMGHLICell{
+	background-color: #7390ab !important;
+    color: white !important;
+}
+.totAmt{
+	font-weight:bold !important;
+}
+.sumCont {
+  max-height: 0px;
+  overflow: hidden;
+  transition: all .3s ease;
+}
+.sumCont.expand {
+  max-height: 180px;
+}
+th{
+    position: sticky;
+    position: -webkit-sticky;
+    top: 0;
+    z-index: 1;
+}
+.searchInput{
+      border-radius: 10px !important;
+}
+.accordion{
+	font-size: 8 !important;
+	font-weight: bold !important;
+}
+.roundClass {
+  width: 30px;
+  border-radius: 15px;
+  background-color: red;
+  font-weight: bold;
+}
+.ciList{
+	margin: 0;
+	padding: 0;
+}
+.required{
+	border-left-color: red !important;
+	border-left-style: solid;
+}
+.badge-button-text{
+	background-color: #d04343;
+	border-radius: 1.125rem;
+	display: inline-block;
+	color: white;
+    padding: 0 0.3125rem;
+    min-width: 0.5rem;
+    height: 1.125rem;
+    line-height: 1.125rem;
+    font-size: .75rem;
+    font-family: "72fallback","72","72full",Arial,Helvetica,sans-serif;	
+    text-overflow: ellipsis;
+}
+.formCb{
+	/*font-size:1rem;*/
+}
+.formHead{
+	font-size:1.25rem;
+}
+.formLabel{
+	width:125px;
+	font-weight:bold;
+}
+.formLabelRm{
+	width:200px;
+	font-weight:bold;
+}
+.formField{
+	height: 22px !important;
+	font-size: 8 !important;
+	width:200px;
+	border-radius:2px !important;
+}
+.orClass{
+	height: 22px !important;
+	font-size: 8 !important;
+}
+.noteLabel{
+	font-size: 1rem;
+}
+.tableHeadLabel{
+	font-size:1rem;
+}
+.headSeparator{
+	width:10rem;
+}
+.treeItem{
+	cursor:pointer;
+	text-decoration: underline;
+}
+.sapUiTableColHdrCnt{
+	height:2.5rem !important;
+	min-height: 2.5rem !important;
+	padding:0 !important;
+}
+.sapMITBContent{
+	border-bottom: 0px !important;
+}
+.sapMInputBaseIcon{
+	line-height: 1.5rem !important;
+}
+.sapMITBHead {
+	margin: 0px !important;
+}
+p{
+	text-align:Center;
+	font-size:1.25rem;
+	font-weight:bold;
+}
+.formBox{
+	padding-bottom: 0.1px !important;
+}
+.noPad{
+	padding: 0px !important;
+}
+.col1{
+	font-weight:bold;
+	width:200px;
+}
+.col2{
+	width:200px;
+}
+.col3{
+	font-weight:bold;
+	width:200px;
+}
+.col4{
+	width:200px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 0.5px solid #807f7f;
+  text-align: left;
+  padding: 4px;
+}
+.formHeader{
+	font-size:1rem;
+	font-weight:bold;
+}
+.opHeaderTitle{
+    justify-content: center !important;
+    text-align: center;	
+}
+th{
+	background-color: #7390ab !important;
+	color: white !important;
+}
+.smallFont{
+	font-size: 0.85rem !important;
+}
+/*Custom Table Header*/
+/* Striped rows */
+.myCustomTable .sapUiTableTr:nth-child(even) {
+    background-color: #afc7ec;
+}
+
+/* Header background and font */
+.myCustomTable .sapUiTableColHeader {
+    background-color: #0a6ed1;
+}
+
+.myCustomTable .sapUiTableColHeader .sapUiTableColumnHeader {
+    color: #ffffff;
+    font-weight: bold;
+	height: 1rem !important;
+}
+/* Enter your custom styles here */

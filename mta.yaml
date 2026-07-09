@@ -1,0 +1,162 @@
+_schema-version: 3.3.0
+ID: bpcmanager
+description: A simple CAP project.
+version: 1.0.0
+modules:
+  - name: bpcmanager-srv
+    type: nodejs
+    path: gen/srv
+    requires:
+      - name: bpcmanager-auth
+      - name: bpcmanager-db
+      - name: bpcmanager-destination
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    parameters:
+      buildpack: nodejs_buildpack
+      instances: 1
+    build-parameters:
+      builder: npm-ci
+  - name: bpcmanager-db-deployer
+    type: hdb
+    path: gen/db
+    requires:
+      - name: bpcmanager-db
+    parameters:
+      buildpack: nodejs_buildpack
+  - name: bpcmanager-app-deployer
+    type: com.sap.application.content
+    path: gen
+    requires:
+      - name: bpcmanager-auth
+      - name: srv-api
+      - name: bpcmanager-html5-repo-host
+        parameters:
+          config:
+            HTML5Runtime_enabled: true
+          content-target: true
+    build-parameters:
+      build-result: app/
+      requires:
+        - artifacts:
+            - bpcform.zip
+          name: bpcmanagerbpcform
+          target-path: app/
+        - artifacts:
+            - scebpcmanagerbpcform.zip
+          name: scebpcmanagerbpcform
+          target-path: app/
+  - name: bpcmanagerbpcform
+    type: html5
+    path: app/bpcform
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install
+        - npm run build:cf
+      supported-platforms:
+        []
+  - name: bpcmanager-destination-content
+    type: com.sap.application.content
+    requires:
+      - name: bpcmanager-destination
+        parameters:
+          content-target: true
+      - name: bpcmanager-html5-repo-host
+        parameters:
+          service-key:
+            name: bpcmanager-html5-repo-host-key
+      - name: bpcmanager-auth
+        parameters:
+          service-key:
+            name: bpcmanager-auth-key
+    parameters:
+      content:
+        instance:
+          destinations:
+            - Name: bpcmanager_html_repo_host
+              ServiceInstanceName: bpcmanager-html5-service
+              ServiceKeyName: bpcmanager-html5-repo-host-key
+              sap.cloud.service: bpcmanager
+            - Authentication: OAuth2UserTokenExchange
+              Name: bpcmanager_uaa
+              ServiceInstanceName: bpcmanager-xsuaa-service
+              ServiceKeyName: bpcmanager-auth-key
+              sap.cloud.service: bpcmanager
+          existing_destinations_policy: update
+    build-parameters:
+      no-source: true
+  - name: scebpcmanagerbpcform
+    type: html5
+    path: app/bpcform
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install
+        - npm run build:cf
+      supported-platforms:
+        []
+resources:
+  - name: bpcmanager-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      config:
+        oauth2-configuration:
+          credential-types:
+            - binding-secret
+            - x509
+        tenant-mode: dedicated
+        xsappname: bpcmanager-${org}-${space}
+      path: ./xs-security.json
+      service: xsuaa
+      service-name: bpcmanager-xsuaa-service
+      service-plan: application
+  - name: bpcmanager-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+  - name: bpcmanager-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      config:
+        HTML5Runtime_enabled: true
+        init_data:
+          instance:
+            destinations:
+              - Authentication: NoAuthentication
+                Name: ui5
+                ProxyType: Internet
+                Type: HTTP
+                URL: https://ui5.sap.com
+              - Authentication: NoAuthentication
+                HTML5.DynamicDestination: true
+                HTML5.ForwardAuthToken: true
+                Name: srv-api
+                ProxyType: Internet
+                Type: HTTP
+                URL: ~{srv-api/srv-url}
+            existing_destinations_policy: update
+      service: destination
+      service-plan: lite
+    requires:
+      - name: srv-api
+  - name: bpcmanager-html5-repo-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-name: bpcmanager-html5-service
+      service-plan: app-host
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production

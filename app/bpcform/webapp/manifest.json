@@ -1,0 +1,170 @@
+{
+  "_version": "1.85.0",
+  "sap.app": {
+    "id": "sce.bpcmanager.bpcform",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.27.0",
+      "toolsId": "8266ba18-d89c-47e1-aa73-c590d36fa059"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v2/bpcform/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "2.0"
+        }
+      },
+      "metadata_alias": {
+        "uri": "model/metadata.json",
+        "type": "JSON",
+        "settings": {
+          "odataVersion": "2.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "bpcmanager-display": {
+          "semanticObject": "bpcmanager",
+          "action": "display",
+          "title": "{{bpcmanager-display.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.149.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "sce.bpcmanager.bpcform.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "metadataModel": {
+        "dataSource": "metadata_alias",
+        "type": "sap.ui.model.json.JSONModel",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "sce.bpcmanager.bpcform.view",
+        "async": true,
+        "viewPath": "sce.bpcmanager.bpcform.view"
+      },
+      "routes": [
+      {
+          "name": "Dashboard",
+          "pattern": ":?query:",
+          "target": [
+              "Dashboard"
+          ]
+      },
+      {
+          "name": "FormDetails",
+          "pattern": "FormDetails",
+          "target": [
+              "FormDetails"
+          ]
+      },
+      {
+          "name": "FormDetailsById",
+          "pattern": "FormDetails/{ID}",
+          "target": [
+              "FormDetails"
+          ]
+      }
+      ],
+      "targets": {
+          "Dashboard": {
+              "id": "Dashboard",
+              "name": "Dashboard"
+          },
+          "FormDetails": {
+              "id": "FormDetails",
+              "name": "FormDetails"
+          }
+      }
+    },
+    "rootView": {
+      "viewName": "sce.bpcmanager.bpcform.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "bpcmanager"
+  }
+}

@@ -1,0 +1,46 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:t="sap.ui.table">
+    <VBox class="sapUiTinyMargin" visible="{=${wizDefaults>/showSkipAIButton} === true}">
+        <OverflowToolbar >
+            <Title text="AI Based Form Creation Wizard" titleStyle="H4"/>
+            <ToolbarSpacer />
+            <Button text="Wizard" tooltip="Question Wizard" icon="sap-icon://question-mark" type="Emphasized" press="onSkipAI" visible="{wizDefaults>/showSkipAIButton}" class="sapUiSizeCompact" />
+        </OverflowToolbar>
+        <TextArea width="100%" id="aiText" rows="5" placeholder="Enter your question here..."></TextArea>
+        <Table id="aiResultTable" visible="false" items="{aiData>/}" class="sapUiSizeCompact" width="100%">
+            <headerToolbar>
+                <OverflowToolbar >
+                    <Title text="AI Results" titleStyle="H4"/>
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>                        
+                <Column width="30px" hAlign="Center">
+                    <header>
+                        <Label text="ID" />
+                    </header>
+                </Column>
+                <Column width="300px" hAlign="Center">
+                    <header>
+                        <Label text="Project Name" />
+                    </header>
+                </Column>
+                <Column width="100px" hAlign="Center">
+                    <header>
+                        <Label text="Project Status" />
+                    </header>
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem type="Active" press="onAIResultPress">
+                    <cells>
+                        <Text text="{aiData>ProjectId}" width="100%" textAlign="Center"/>
+                        <Text text="{aiData>ProjectName}" width="100%" textAlign="Center"/>
+                        <Text text="{aiData>ProjectStatus}" width="100%" textAlign="Center"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table> 
+    </VBox>
+</core:FragmentDefinition>

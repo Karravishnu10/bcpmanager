@@ -1,0 +1,8 @@
+ActionID,ShortText,LongText,WorkflowStatus_code,CommentsRequired
+SAVE,Save,Save,SAVED,false
+APPROVE,Approve,Approve,APPROVED,false
+REJECT,Reject,Reject,REJECTED,true
+SUBMIT,Submit,Submit for Approval,SUBMITTED,false
+COMPLETECR,Complete CR,Complete CR,CRCOMPLETE,false
+COMPLETE,Complete,Complete Form,false
+WITHDRAW,Withdraw,Withdraw Form,true

@@ -1,0 +1,8 @@
+WorkflowStatus_code,code,description
+DRAFT,DRAFT,Draft
+SAVED,Saved,Saved
+SUBMITTED,Submitted,Submitted
+APPROVED,Approved,Approved
+REJECTED,Rejected,Rejected
+COMPLETED,Completed,Completed
+WITHDRAWN,Withdrawn,Withdrawn

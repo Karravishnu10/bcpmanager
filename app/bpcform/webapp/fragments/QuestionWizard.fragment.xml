@@ -1,0 +1,46 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:t="sap.ui.table">
+    <VBox width="100%" height="100%" class="sapUiSizeCompact" visible="{=${wizDefaults>/showSkipAIButton} === false}">
+        <Table id="formWizardTable" items="{wizData>/}" width="100%">
+            <headerToolbar>
+                <OverflowToolbar >
+                    <Title text="Question Based Form Creation Wizard" titleStyle="H4"/>
+                    <ToolbarSpacer />
+                    <Button text="Wizard" tooltip="AI Wizard" icon="sap-icon://ai" type="Emphasized" press="onSkipQuestion" visible="{=${wizDefaults>/showSkipAIButton} === false}" class="sapUiSizeCompact" />
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>                        
+                <Column width="30px" hAlign="Center">
+                    <header>
+                        <Label text="ID" />
+                    </header>
+                </Column>
+                <Column width="300px" hAlign="Begin">
+                    <header>
+                        <Label width="100%" text="Question" textAlign="Center" />
+                    </header>
+                </Column>
+                <Column width="100px" hAlign="Center">
+                    <header>
+                        <Label text="Answer" />
+                    </header>
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem type="Active" press="onQuestionPress">
+                    <cells>
+                        <Label text="{wizData>QuestionId}" width="100%" textAlign="Center"/>
+                        <Label text="{wizData>Question}"/>
+                        <Select selectedKey="{wizData>Answer}" editable="{wizData>Editable}" visible="{wizData>ShowAnswer}" 
+                                width="100%" change="$.sap.wizHelper.onAnswerChange" forceSelection="false" textAlign="Center">
+                            <core:Item key="Yes" text="Yes" />
+                            <core:Item key="No" text="No" />
+                        </Select>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>    
+    </VBox>
+</core:FragmentDefinition>

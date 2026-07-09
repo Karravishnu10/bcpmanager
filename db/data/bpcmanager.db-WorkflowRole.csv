@@ -1,0 +1,8 @@
+RoleID,RoleName,InitialRole
+REQUESTER,Requester,true
+TGB,NextGen TGB,false
+NGL,NextGen Leadership,false
+DIR,BU Director,false
+NGT,NextGen Teams,false
+PMOCC,PMO Change Control,false
+SLT,Executive Council SLT,false

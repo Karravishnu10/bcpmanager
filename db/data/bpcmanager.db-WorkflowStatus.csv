@@ -1,0 +1,8 @@
+code,Description,InitialStatus,StartWorkflow,EndWorkflow
+DRAFT,Draft,true,false,false
+SAVED,Saved,false,false,false
+SUBMITTED,Submitted,false,true,false
+APPROVED,Approved,false,false,false
+REJECTED,Rejected,false,false,false
+COMPLETED,Completed,false,false,true
+WITHDRAWN,Withdrawn,false,false,true
