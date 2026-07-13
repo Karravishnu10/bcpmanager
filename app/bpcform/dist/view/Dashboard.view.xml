@@ -1,0 +1,20 @@
+<mvc:View controllerName="sce.bpcmanager.bpcform.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    displayBlock="true"
+    height="100%">
+    <App>
+        <pages>
+            <Page id="dashboardPage" title="Manage BPC Forms" titleAlignment="Center"
+                  enableScrolling="false" class="sapUiContentPadding">
+                <content>
+                    <VBox height="100%" class="sapUiTinyMarginBegin sapUiTinyMarginEnd" renderType="Bare">
+                        <core:Fragment fragmentName="sce.bpcmanager.bpcform.fragments.BpcFormSearch" type="XML"/>
+                        <core:Fragment fragmentName="sce.bpcmanager.bpcform.fragments.BpcFormList" type="XML"/>
+                    </VBox>
+                </content>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

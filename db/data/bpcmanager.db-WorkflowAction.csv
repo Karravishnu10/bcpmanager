@@ -3,6 +3,6 @@ SAVE,Save,Save,SAVED,false
 APPROVE,Approve,Approve,APPROVED,false
 REJECT,Reject,Reject,REJECTED,true
 SUBMIT,Submit,Submit for Approval,SUBMITTED,false
-COMPLETECR,Complete CR,Complete CR,CRCOMPLETE,false
-COMPLETE,Complete,Complete Form,false
-WITHDRAW,Withdraw,Withdraw Form,true
+COMPLETECR,Complete CR,Complete CR,COMPLETED,false
+COMPLETE,Complete,Complete Form,COMPLETED,false
+WITHDRAW,Withdraw,Withdraw Form,WITHDRAWN,true

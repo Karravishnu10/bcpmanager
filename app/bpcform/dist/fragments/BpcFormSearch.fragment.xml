@@ -1,0 +1,6 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" 
+    xmlns:mvc="sap.ui.core.mvc" 
+    xmlns="sap.m" xmlns:t="sap.ui.table"
+    xmlns:sfb="sap.ui.comp.smartfilterbar"
+	xmlns:unified="sap.ui.unified">
+</core:FragmentDefinition>

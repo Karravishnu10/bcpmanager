@@ -23,13 +23,28 @@
   },
   "private": true,
   "cds": {
+  "requires": {
+    "db": {
+      "kind": "sqlite"
+    },
+    "html5-repo": true
+  },
+  "[hybrid]": {
     "requires": {
-      "html5-repo": true,
-      "[production]": {
-        "auth": "xsuaa"
+      "db": {
+        "kind": "hana"
       }
     }
   },
+  "[production]": {
+    "requires": {
+      "db": {
+        "kind": "hana"
+      },
+      "auth": "xsuaa"
+    }
+  }
+},
   "workspaces": [
     "app/*"
   ]

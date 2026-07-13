@@ -1,0 +1,47 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:op="sap.uxap" xmlns:core="sap.ui.core"
+      xmlns:html="http://www.w3.org/1999/xhtml">
+      <VBox class="sapUiSizeCompact smallFont" width="100%">
+            <Title text="Impact NextGen ERP-related processes, data, or operations?"/>
+            <html:table>
+                  <html:tr>
+                  <html:th width="50px" style="text-align: center;">#</html:th>
+                  <html:th width="300px" style="text-align: center;">Question</html:th>
+                  <html:th width="200px" style="text-align: center;">Answer</html:th>
+                  <html:th style="text-align: center;">Explanation</html:th>
+                  </html:tr>
+                  <html:tr>
+                        <html:td style="text-align: center;">16</html:td>
+                        <html:td>Does it impact Work Management, Asset Management, Field Service, Finance or Supply Chain systems or processes?</html:td>
+                        <html:td>
+                              <Select id="workManagementImpact" selectedKey="{formData>/WorkManagementImpact}" forceSelection="false" width="100%">
+                                    <core:Item key="Yes" text="Yes"/>
+                                    <core:Item key="No" text="No"/>
+                              </Select>
+                        </html:td>
+                        <html:td><TextArea id="workManagementImpactDetails" value="{formData>/WorkManagementImpactDetails}" rows="3" width="100%"/> </html:td>
+                  </html:tr>
+                  <html:tr>
+                        <html:td style="text-align: center;">17</html:td>
+                        <html:td>Does it send, receive, or rely on data within Legacy or Edge Systems?</html:td>
+                        <html:td>
+                              <Select id="dataExchangeImpact" selectedKey="{formData>/DataExchangeImpact}" forceSelection="false" width="100%">
+                                    <core:Item key="Yes" text="Yes"/>
+                                    <core:Item key="No" text="No"/>
+                              </Select>
+                        </html:td>
+                        <html:td><TextArea id="dataExchangeImpactDetails" value="{formData>/DataExchangeImpactDetails}" rows="3" width="100%"/> </html:td>
+                  </html:tr>
+                  <html:tr>
+                        <html:td style="text-align: center;">18</html:td>
+                        <html:td>Does it change or introduce another source of Financial or Asset-related data?</html:td>
+                        <html:td>
+                              <Select id="financialOrAssetDataImpact" selectedKey="{formData>/FinancialOrAssetDataImpact}" forceSelection="false" width="100%">
+                                    <core:Item key="Yes" text="Yes"/>
+                                    <core:Item key="No" text="No"/>
+                              </Select>
+                        </html:td>
+                        <html:td><TextArea id="financialOrAssetDataImpactDetails" value="{formData>/FinancialOrAssetDataImpactDetails}" rows="3" width="100%"/> </html:td>
+                  </html:tr>
+            </html:table>
+      </VBox>
+</core:FragmentDefinition>

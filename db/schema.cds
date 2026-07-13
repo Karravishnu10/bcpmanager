@@ -2,8 +2,8 @@ using {cuid, managed} from '@sap/cds/common';
 
 namespace bpcmanager.db;
 
-@cds.persistence.skip
-entity BPCForm: cuid, managed {
+
+entity BPCForm: managed {
     key ID : UUID @default.uuid;
     ProjectName: String(255);
     SubProjectName: String(255);
@@ -167,7 +167,7 @@ entity WorkflowStep{
     RoleFrom: Association to WorkflowRole;
     RoleTo: Association to WorkflowRole;
     Action: Association to WorkflowAction;
-    CheckStatus: Association to WorkflowStatus; //Option will be shown only if the form is in this status.  If not specified, the option will be shown for all statuses.
+    CheckStatus: Association to WorkflowStatus null; //Option will be shown only if the form is in this status.  If not specified, the option will be shown for all statuses.
     ValidateData: Boolean;
     LeaveDb: Boolean;
 }

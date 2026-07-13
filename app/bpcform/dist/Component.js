@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/UIComponent","./model/models","./utils/WizardHelper"],function(e,t,n){"use strict";function i(e){return e&&e.__esModule&&typeof e.default!=="undefined"?e.default:e}const o=t["createDeviceModel"];const s=i(n);const r=e.extend("sce.bpcmanager.bpcform.Component",{metadata:{manifest:"json",interfaces:["sap.ui.core.IAsyncContentCreation"]},init:function t(){e.prototype.init.call(this);this.setModel(o(),"device");this.getRouter().initialize();$.sap.router=this.getRouter();var n=new s}});return r});
+//# sourceMappingURL=Component.js.map

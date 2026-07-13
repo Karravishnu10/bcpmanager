@@ -1,6 +1,6 @@
 QuestionId,Question,YesQuestionId,NoQuestionId,ShowCreate
-1,Is the sky clear?,2,3,"No"
-2,Looks like a sunny day.  Do you still need an umbrella?,5,4,"No"
-3,Overcast sky.  Is it raining?,5,4,"No"
-4,Umbrella is not needed,"","","No"
-5,Bring your umbrella.,"","","Yes"
+1,Is the sky clear?,2,3,No
+2,Looks like a sunny day. Do you still need an umbrella?,5,4,No
+3,Overcast sky. Is it raining?,5,4,No
+4,Umbrella is not needed,0,0,No
+5,Bring your umbrella.,0,0,Yes

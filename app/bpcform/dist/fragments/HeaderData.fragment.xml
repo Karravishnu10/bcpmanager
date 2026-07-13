@@ -1,0 +1,59 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" 
+    xmlns:mvc="sap.ui.core.mvc" 
+    xmlns="sap.m" xmlns:t="sap.ui.table"
+	xmlns:unified="sap.ui.unified"
+    xmlns:html="http://www.w3.org/1999/xhtml">
+    <VBox width="100%" class="smallFont">
+        <HBox width="100%" justifyContent="SpaceBetween" alignItems="Center" class="sapUiTinyMargin">
+            <Image src="./images/sce_logo.png"/>
+            <FormattedText width="100%" textAlign="Center" class="formHeader" htmlText="Next Gen Dependency &lt;br&gt; Governance Impact Questionnaire Form"/>
+            <!-- Invisible Third Item: Balances the structural width -->
+            <Label text="" width="100px" />
+        </HBox>
+        <VBox width="100%" class="hdrContainer sapUiSizeCompact">
+            <HBox width="100%">
+                <VBox class="sapUiTinyMarginBegin">
+                    <HBox alignItems="Center" justifyContent="Center">
+                        <Label width="200px" text="Project Name" wrapping="true" class="bold" />
+                        <Input id="ProjectName" width="300px" value="{formData>/ProjectName}"/>
+                    </HBox>
+                    <HBox alignItems="Center" justifyContent="Center">
+                        <Label width="200px" text="Sub Project Name" wrapping="true" class="bold" />
+                        <Input id="SubProjectName" width="300px" value="{formData>/SubProjectName}"/>
+                    </HBox>
+                    <HBox alignItems="Center" justifyContent="Center">
+                        <Label width="200px" text="Project Go-Live Date" wrapping="true" class="bold" />
+                        <DatePicker id="GoLiveDate" width="300px" value="{formData>/GoLiveDate}"/>
+                    </HBox>
+                </VBox>
+                <VBox class="sapUiTinyMarginBegin">
+                    <HBox alignItems="Center" justifyContent="Center">
+                        <Label width="200px" text="Project Manager" wrapping="true" class="bold" />
+                        <Input id="ProjectManager" width="300px" value="{formData>/ProjectManager}"/>
+                    </HBox>
+                    <HBox alignItems="Center" justifyContent="Center">
+                        <Label width="200px" text="Project Description" wrapping="true" class="bold" />
+                        <Input id="Description" width="300px" value="{formData>/Description}"/>
+                    </HBox>
+                    <HBox alignItems="Center" justifyContent="Center">
+                        <Label width="200px" text="Current Status" wrapping="true" class="bold" />
+                        <Text id="ProjectStatus_code" width="300px" text="{formData>/ProjectStatus_code}"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+            <HBox width="100%" class="sapUiTinyMarginBegin">
+                <Label width="200px" text="Business Justification" wrapping="true" class="bold" />
+                <Input id="BusinessJustification" width="300px" value="{formData>/BusinessJustification}"/>
+            </HBox>
+            <HBox class="sapUiTinyMarginBegin">
+                <Label width="200px" text="Decision (Approve / Deny)" wrapping="true" class="bold" />
+                <CheckBox width="200px" text="Approved" selected="{=${formData>/ApprovalStatus} === 'Approved' }" editable="false"/>
+                <CheckBox width="200px" text="Declined" selected="{=${formData>/ApprovalStatus} === 'Declined' }" editable="false"/>
+            </HBox>
+            <HBox width="100%" class="sapUiTinyMarginBegin">
+                <Label width="200px" text="Comments" wrapping="true" class="bold" />
+                <Text id="ApprovalComments" width="300px" text="{formData>/ApprovalComments}" wrapping="true"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</core:FragmentDefinition>

@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/Control"],function(r){"use strict";class a extends r{formatVlValue(r,a){var e="";var s=r;var t=a;var i=$.sap.valueLists[s+"VList"];if(i){var n=i.find(r=>r[s]===t);e=n?n[s+"Text"]:""}return e}}return a});
+//# sourceMappingURL=Formatter.js.map

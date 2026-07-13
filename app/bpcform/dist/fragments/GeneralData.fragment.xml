@@ -1,0 +1,168 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:op="sap.uxap" xmlns:core="sap.ui.core"
+      xmlns:html="http://www.w3.org/1999/xhtml">
+    <VBox class="hdrContainer sapUiSizeCompact smallFont" width="100%">
+        <html:table>
+            <html:tr>
+                <html:th width="50px" style="text-align: center;">#</html:th>
+                <html:th width="300px" style="text-align: center;">Question</html:th>
+                <html:th width="200px" style="text-align: center;">Answer</html:th>
+                <html:th style="text-align: center;">Explanation</html:th>
+            </html:tr>
+            <html:tr>
+                <html:td style="text-align: center;">1</html:td>
+                <html:td>What is the driver for the project? E.g. Safety, Wildfire Mitigation, Regulatory, Compliance, Cybersecurity, Production issue (P1, P2) etc. Please explain. </html:td>
+                <html:td>
+                    <Select id="projectDriver" forceSelection="false" selectedKey="{formData>/ProjectDriver_code}" items="{/ProjectDriverSet}" width="200px">
+                        <core:Item key="{code}" text="{description}"/>
+                    </Select>
+                </html:td>
+                <html:td><TextArea id="projectDriverDetails" value="{formData>/ProjectDriverDetails}" rows="3" width="100%"/></html:td>
+            </html:tr>
+            <html:tr>
+                <html:td style="text-align: center;">2</html:td>
+                <html:td>Does proceeding with this project impact NextGen? (Changes to any in-scope application or associated interface)</html:td>
+                <html:td>
+                    <Select id="ngImpact" selectedKey="{formData>/NGImpact}" forceSelection="false" width="100%">
+                        <core:Item key="Yes" text="Yes"/>
+                        <core:Item key="No" text="No"/> 
+                    </Select>
+                </html:td>
+                <html:td><TextArea id="ngImpactDetails" value="{formData>/NGImpactDetails}" rows="3" width="100%"/></html:td>
+            </html:tr>
+            <html:tr>
+                <html:td style="text-align: center;">3</html:td>
+                <html:td>Is the project making changes to/adding functionality to an application/platform being replaced by NextGen e.g. SAP ECC, CMS, Click etc.? Please provide the details</html:td>
+                <html:td>
+                    <Select id="ngReplacementImpact" selectedKey="{formData>/NGReplacementImpact}" forceSelection="false" width="100%">
+                        <core:Item key="Yes" text="Yes"/>
+                        <core:Item key="No" text="No"/> 
+                    </Select>
+                </html:td>
+                <html:td>
+                    <TextArea id="ngReplacementImpactDetails" value="{formData>/NGReplacementImpactDetails}" rows="3" width="100%"/>
+                </html:td>
+            </html:tr>
+            <html:tr>
+                <html:td style="text-align: center;">4</html:td>
+                <html:td>If #3 is ‘yes’, is this a short-term functionality with an end of life with ECC (or any other replaced application), or will this be required post NextGen implementation in the new application/platform as well?</html:td>
+                <html:td>
+                    <Select id="shortTermImpact" selectedKey="{formData>/ShortTermImpact}" forceSelection="false" width="100%">
+                        <core:Item key="Yes" text="Yes"/>
+                        <core:Item key="No" text="No"/> 
+                    </Select>
+                </html:td>
+                <html:td><TextArea id="shortTermImpactDetails" value="{formData>/ShortTermImpactDetails}" rows="3" width="100%"/></html:td>
+            </html:tr>
+            <html:tr>
+                <html:td style="text-align: center;">5</html:td>
+                <html:td>If the new functionality (from #3) is required post NextGen implementation, are there corresponding requirements already present within NextGen Scope? Please share the details</html:td>
+                <html:td>
+                    <Select id="inNGScope" selectedKey="{formData>/InNGScope}" forceSelection="false" width="100%">
+                        <core:Item key="Yes" text="Yes"/>
+                        <core:Item key="No" text="No"/> 
+                    </Select>
+                </html:td>
+                <html:td><TextArea id="inNGScopeDetails" value="{formData>/InNGScopeDetails}" rows="3" width="100%"/></html:td>
+            </html:tr>
+            <html:tr>
+                <html:td style="text-align: center;">6</html:td>
+                <html:td>If #5 is ‘No’, then this is scope creep for NextGen. Has the project team worked with corresponding NextGen TI/OI/FI teams and submitted a Change Request for NextGen to include this additional scope? Please indicate who you have been working with from NextGen.a</html:td>
+                <html:td>
+                    <Select id="scopeCreepCRSubmitted" selectedKey="{formData>/ScopeCreepCRSubmitted}" forceSelection="false" width="100%">
+                        <core:Item key="Yes" text="Yes"/>
+                        <core:Item key="No" text="No"/> 
+                    </Select>
+                </html:td>
+                <html:td><TextArea id="scopeCreepCRSubmittedDetails" value="{formData>/ScopeCreepCRSubmittedDetails}" rows="3" width="100%"/></html:td>
+            </html:tr>
+            <html:tr>
+                <html:td style="text-align: center;">7</html:td>
+                <html:td>In line with Q#6, Has the project team allocated additional budget to accommodate corresponding NextGen changes? </html:td>
+                <html:td>
+                    <Select id="scopeCreepBudgetAllocated" selectedKey="{formData>/ScopeCreepBudgetAllocated}" forceSelection="false" width="100%">
+                        <core:Item key="Yes" text="Yes"/>
+                        <core:Item key="No" text="No"/> 
+                    </Select>
+                </html:td>
+                <html:td><TextArea id="scopeCreepBudgetAllocatedDetails" value="{formData>/ScopeCreepBudgetAllocatedDetails}" rows="3" width="100%"/></html:td>
+            </html:tr>
+            <html:tr>
+                <html:td style="text-align: center;">8</html:td>
+                <html:td>Is NextGen dependent on the successful completion of this project?</html:td>
+                <html:td>
+                    <Select id="nGDependencyOnSuccess" selectedKey="{formData>/NGDependencyOnSuccess}" forceSelection="false" width="100%">
+                        <core:Item key="Yes" text="Yes"/>
+                        <core:Item key="No" text="No"/> 
+                    </Select>
+                </html:td>
+                <html:td><TextArea id="nGDependencyOnSuccessDetails" value="{formData>/NGDependencyOnSuccessDetails}" rows="3" width="100%"/></html:td>
+            </html:tr>
+            <html:tr>
+                <html:td style="text-align: center;">9</html:td>
+                <html:td>Is there a risk to NextGen if this project creates instability on the refreshed components?</html:td>
+                <html:td>
+                    <Select id="nGRiskOnInstability" selectedKey="{formData>/NGRiskOnInstability}" forceSelection="false" width="100%">
+                        <core:Item key="Yes" text="Yes"/>
+                        <core:Item key="No" text="No"/> 
+                    </Select>
+                </html:td>
+                <html:td><TextArea id="nGRiskOnInstabilityDetails" value="{formData>/NGRiskOnInstabilityDetails}" rows="3" width="100%"/></html:td>
+            </html:tr>
+            <html:tr>
+                <html:td style="text-align: center;">10</html:td>
+                <html:td>Is there a risk to NextGen if this project is partially complete?</html:td>
+                <html:td>
+                    <Select id="nGRiskOnPartialCompletion" selectedKey="{formData>/NGRiskOnPartialCompletion}" forceSelection="false" width="100%">
+                        <core:Item key="Yes" text="Yes"/>
+                        <core:Item key="No" text="No"/> 
+                    </Select>
+                </html:td>
+                <html:td><TextArea id="nGRiskOnPartialCompletionDetails" value="{formData>/NGRiskOnPartialCompletionDetails}" rows="3" width="100%"/></html:td>
+            </html:tr>
+            <html:tr>
+                <html:td style="text-align: center;">11</html:td>
+                <html:td>If there is an issue with this project’s go-live, will it impact NextGen or prevent NextGen go-live?</html:td>
+                <html:td>
+                    <Select id="nGGoLivePrevented" selectedKey="{formData>/NGGoLivePrevented}" forceSelection="false" width="100%">
+                        <core:Item key="Yes" text="Yes"/>
+                        <core:Item key="No" text="No"/> 
+                    </Select>
+                </html:td>
+                <html:td><TextArea id="nGGoLivePreventedDetails" value="{formData>/NGGoLivePreventedDetails}" rows="3" width="100%"/></html:td>
+            </html:tr>
+            <html:tr>
+                <html:td style="text-align: center;">12</html:td>
+                <html:td>What is the risk to NextGen if we postpone this project?</html:td>
+                <html:td></html:td>
+                <html:td><TextArea id="nGRiskOnPostponementDetails" value="{formData>/NGRiskOnPostponementDetails}" rows="3" width="100%"/></html:td>
+            </html:tr>
+            <html:tr>
+                <html:td style="text-align: center;">13</html:td>
+                <html:td>What is impact if we postpone this project?</html:td>
+                <html:td></html:td>
+                <html:td><TextArea id="nGImpactOnPostponementDetails" value="{formData>/NGImpactOnPostponementDetails}" rows="3" width="100%"/></html:td>
+            </html:tr>
+            <html:tr>
+                <html:td style="text-align: center;">14</html:td>
+                <html:td>Does the project schedule impact NextGen timeline/schedule?</html:td>
+                <html:td>
+                    <Select id="nGTimelineImpact" selectedKey="{formData>/NGTimelineImpact}" forceSelection="false" width="100%">
+                        <core:Item key="Yes" text="Yes"/>
+                        <core:Item key="No" text="No"/> 
+                    </Select>
+                </html:td>
+                <html:td><TextArea id="nGTimelineImpactDetails" value="{formData>/NGTimelineImpactDetails}" rows="3" width="100%"/></html:td>
+            </html:tr>
+            <html:tr>
+                <html:td style="text-align: center;">15</html:td>
+                <html:td>What is the anticipated degree of impact to NextGen if this project moves ahead? </html:td>
+                <html:td>
+                    <Select id="nGDegreeOfImpact" selectedKey="{formData>/NGDegreeOfImpact_code}" items="{/DegreeOfImpactSet}" forceSelection="false" width="100%">
+                        <core:Item key="{code}" text="{description}"/>
+                    </Select>
+                </html:td>
+                <html:td><TextArea id="nGDegreeOfImpactDetails" value="{formData>/NGDegreeOfImpactDetails}" rows="3" width="100%"/></html:td>
+            </html:tr>
+        </html:table>
+    </VBox>
+</core:FragmentDefinition>

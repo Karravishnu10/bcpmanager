@@ -1,5 +1,23 @@
 {
-  "scopes": [],
+  "xsappname": "bpcmanager",
+  "tenant-mode": "dedicated",
+
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.User",
+      "description": "Application User"
+    }
+  ],
+
   "attributes": [],
-  "role-templates": []
+
+  "role-templates": [
+    {
+      "name": "User",
+      "description": "Application User",
+      "scope-references": [
+        "$XSAPPNAME.User"
+      ]
+    }
+  ]
 }

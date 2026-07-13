@@ -1,0 +1,56 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:op="sap.uxap" xmlns:core="sap.ui.core"
+      xmlns:html="http://www.w3.org/1999/xhtml">
+      <VBox class="sapUiSizeCompact smallFont" width="100%">
+            <Title text="Project Specific Details"/>
+            <html:table>
+                  <html:tr>
+                        <html:th width="50px" style="text-align: center;">#</html:th>
+                        <html:th width="300px" style="text-align: center;">Question</html:th>
+                        <html:th width="200px" style="text-align: center;">Answer</html:th>
+                        <html:th style="text-align: center;">Explanation</html:th>
+                  </html:tr>
+                  <html:tr>
+                        <html:td style="text-align: center;">31</html:td>
+                        <html:td>Is the current Project on schedule as per defined start/end dates?</html:td>
+                        <html:td>
+                              <Select id="projectOnSchedule" selectedKey="{formData/ProjectOnSchedule}" forceSelection="false" width="100%">
+                                    <core:Item key="Yes" text="Yes"/>
+                                    <core:Item key="No" text="No"/>
+                              </Select>
+                        </html:td>
+                        <html:td><TextArea id="projectOnScheduleDetails" value="{formData/ProjectOnScheduleDetails}" width="100%" height="100%"/></html:td>
+                  </html:tr>
+                  <html:tr>
+                        <html:td style="text-align: center;">32</html:td>
+                        <html:td>Please provide a high-level project timeline/schedule across the life cycle (Dev start/end date; Testing Start/End Date; Go Live date etc.)</html:td>
+                        <!--html:td></html:td -->
+                        <html:td colspan="2">
+                              <VBox>
+                                    <HBox alignItems="Center" justifyContent="Start">
+                                          <Label text="Dev. Start Date" width="100px"/>
+                                          <DatePicker id="devStartDate" value="{formData/ProjectDevStartDate}" placeholder="Start Date"  width="150px"/>
+                                          <Label text="End Date" width="100px" class="sapUiTinyMarginBegin"/>
+                                          <DatePicker id="devEndDate" value="{formData/ProjectDevEndDate}" placeholder="End Date"  width="150px"/>
+                                    </HBox>
+                                    <HBox alignItems="Center" justifyContent="Start">
+                                          <Label text="Test Start Date" width="100px"/>
+                                          <DatePicker id="testStartDate" value="{formData/ProjectTestStartDate}" placeholder="Start Date"  width="150px"/>
+                                          <Label text="End Date" width="100px" class="sapUiTinyMarginBegin"/>
+                                          <DatePicker id="testEndDate" value="{formData/ProjectTestEndDate}" placeholder="End Date"  width="150px"/>
+                                    </HBox>
+                                    <HBox alignItems="Center" justifyContent="Start">
+                                          <Label text="Go-Live Date" width="100px"/>
+                                          <DatePicker id="goLiveDate" value="{formData/ProjectGoLiveDate}" placeholder="Go-Live Date"  width="150px"/>
+                                    </HBox>
+                              </VBox>
+                        </html:td>
+                  </html:tr>
+                  <html:tr>
+                        <html:td style="text-align: center;">33</html:td>
+                        <html:td>Additional details that can help to assess impact (System Context Diagram, Application List, Interfaces etc.)</html:td>
+                        <!--html:td></html:td-->
+                        <html:td colspan="2"><TextArea id="additionalProjectDetails" value="{formData/AdditionalProjectDetails}" width="100%" height="100%"/></html:td>
+                  </html:tr>
+            </html:table>
+      </VBox>         
+</core:FragmentDefinition>

@@ -1,0 +1,103 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:t="sap.ui.table"
+    xmlns:unified="sap.ui.unified">
+
+    <VBox height="100%" class="hdrContainer sapUiTinyMargin">
+
+        <t:Table
+            id="formListTable"
+            rows="{formList>/}"
+            selectionMode="None"
+            selectionBehavior="RowOnly"
+            alternateRowColors="true"
+            ariaLabelledBy="title">
+
+            <t:extension>
+                <OverflowToolbar style="Clear" class="sapUiTinyMargin">
+                    <Title id="title" text="Form Request List {formList>/length}" />
+                    <ToolbarSpacer />
+                    <Button
+                        id="btnCreateNew"
+                        type="Accept"
+                        icon="sap-icon://create"
+                        text="New Request"
+                        press="onCreateNew" />
+                </OverflowToolbar>
+            </t:extension>
+
+            <t:columns>
+
+                <t:Column width="8rem" hAlign="Center" sortProperty="ID" filterProperty="ID" visible="false">
+                    <Label text="ID" />
+                    <t:template>
+                        <Link text="{formList>ID}" width="100%" press="onSelectForm" textAlign="Center" />
+                    </t:template>
+                </t:Column>
+
+                <t:Column hAlign="Center" sortProperty="ProjectName" filterProperty="ProjectName">
+                    <Label text="Project Name" />
+                    <t:template>
+                        <Link text="{formList>ProjectName}" width="100%" press="onSelectForm" />
+                    </t:template>
+                </t:Column>
+
+                <t:Column width="8rem" hAlign="Center" sortProperty="ApprovalStatus" filterProperty="ApprovalStatus">
+                    <Label text="Approval Status" />
+                    <t:template>
+                        <Text text="{formList>ApprovalStatus}" width="100%" textAlign="Center" />
+                    </t:template>
+                </t:Column>
+
+                <t:Column width="8rem" hAlign="Center" sortProperty="ProjectStatus" filterProperty="ProjectStatus">
+                    <Label text="Project Status" />
+                    <t:template>
+                        <Text text="{formList>ProjectStatus_WorkflowStatus_code}" width="100%" textAlign="Center" />
+                    </t:template>
+                </t:Column>
+
+                <t:Column width="8rem" hAlign="Center" sortProperty="GoliveDate" filterProperty="GoliveDate">
+                    <Label text="Go-live Date" />
+                    <t:template>
+                        <Label
+                            text="{
+                                path: 'formList>GoliveDate',
+                                type: 'sap.ui.model.type.Date',
+                                formatOptions: {
+                                    pattern: 'MM/dd/y',
+                                    style: 'short',
+                                    UTC: true
+                                }
+                            }"
+                            class="pointer" />
+                    </t:template>
+                </t:Column>
+
+                <t:Column width="8rem" hAlign="Center" sortProperty="CreatedBy" filterProperty="CreatedBy">
+                    <Label text="Created By" />
+                    <t:template>
+                        <Text text="{formList>CreatedBy}" width="100%" textAlign="Center" />
+                    </t:template>
+                </t:Column>
+
+                <t:Column width="10rem" hAlign="Center" sortProperty="ProjectManager" filterProperty="ProjectManager">
+                    <Label text="Project Manager" />
+                    <t:template>
+                        <Text text="{formList>ProjectManager}" width="100%" textAlign="Center" />
+                    </t:template>
+                </t:Column>
+
+                <t:Column width="8rem" hAlign="Center" sortProperty="NextGenImpact" filterProperty="NextGenImpact">
+                    <Label text="Next Gen Impact" />
+                    <t:template>
+                        <CheckBox selected="{formList>NextGenImpact}" width="100%" textAlign="Center" editable="false" />
+                    </t:template>
+                </t:Column>
+
+            </t:columns>
+        </t:Table>
+
+    </VBox>
+</core:FragmentDefinition>

@@ -110,7 +110,7 @@ resources:
             - binding-secret
             - x509
         tenant-mode: dedicated
-        xsappname: bpcmanager-${org}-${space}
+        xsappname: bpcmanager
       path: ./xs-security.json
       service: xsuaa
       service-name: bpcmanager-xsuaa-service
@@ -134,12 +134,13 @@ resources:
                 Type: HTTP
                 URL: https://ui5.sap.com
               - Authentication: NoAuthentication
-                HTML5.DynamicDestination: true
-                HTML5.ForwardAuthToken: true
                 Name: srv-api
                 ProxyType: Internet
                 Type: HTTP
                 URL: ~{srv-api/srv-url}
+                HTML5.DynamicDestination: true
+                HTML5.ForwardAuthToken: true
+                HTML5.Timeout: 60000
             existing_destinations_policy: update
       service: destination
       service-plan: lite

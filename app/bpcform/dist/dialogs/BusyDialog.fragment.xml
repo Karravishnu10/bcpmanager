@@ -1,0 +1,8 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<!--// Change on 07/20/2020 to i18nModel-->
+	<BusyDialog id="busyDialog"
+		text="Please Wait..."
+		showCancelButton="false"/>
+</core:FragmentDefinition>

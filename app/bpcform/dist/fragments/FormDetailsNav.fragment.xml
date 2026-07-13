@@ -1,0 +1,73 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:op="sap.uxap" xmlns:core="sap.ui.core">
+	<op:ObjectPageLayout id="ObjectPageLayout" enableLazyLoading="true" headerContentPinned="true" 
+                         height="100%" upperCaseAnchorBar="false">
+            <op:headerContent>
+                <core:Fragment fragmentName="sce.bpcmanager.bpcform.fragments.HeaderData" type="XML"/>
+            </op:headerContent>
+            <op:sections>
+                <op:ObjectPageSection title="General Data" titleUppercase="false" showTitle="false">
+                    <op:subSections>
+                        <op:ObjectPageSubSection >
+                            <op:blocks>
+                                <core:Fragment fragmentName="sce.bpcmanager.bpcform.fragments.GeneralData" type="XML"/> 
+                            </op:blocks>
+                        </op:ObjectPageSubSection>
+                    </op:subSections>
+                    </op:ObjectPageSection>
+                <op:ObjectPageSection title="NextGen Impact - ERP" titleUppercase="false" showTitle="false">
+                    <op:subSections>
+                    <op:ObjectPageSubSection >
+                        <op:blocks>
+                            <core:Fragment fragmentName="sce.bpcmanager.bpcform.fragments.ImpactERP" type="XML"/> 
+                        </op:blocks>
+                    </op:ObjectPageSubSection>
+                    </op:subSections>
+                </op:ObjectPageSection>
+                <op:ObjectPageSection title="NextGen Impact - Finance" titleUppercase="false" showTitle="false">
+                    <op:subSections>
+                    <op:ObjectPageSubSection >
+                        <op:blocks>
+                            <core:Fragment fragmentName="sce.bpcmanager.bpcform.fragments.ImpactFinance" type="XML"/>
+                        </op:blocks>
+                    </op:ObjectPageSubSection>
+                    </op:subSections>
+                </op:ObjectPageSection>
+                <op:ObjectPageSection title="Legacy System Impact" titleUppercase="false" showTitle="false">
+                    <op:subSections>
+                    <op:ObjectPageSubSection >
+                        <op:blocks>
+                            <core:Fragment fragmentName="sce.bpcmanager.bpcform.fragments.ImpactLegacy" type="XML"/>
+                        </op:blocks>
+                    </op:ObjectPageSubSection>
+                    </op:subSections>
+                </op:ObjectPageSection>
+                <op:ObjectPageSection title="3rd Party System Impact" titleUppercase="false" showTitle="false">
+                    <op:subSections>
+                    <op:ObjectPageSubSection >
+                        <op:blocks>
+                            <core:Fragment fragmentName="sce.bpcmanager.bpcform.fragments.Impact3rdParty" type="XML"/>
+                        </op:blocks>
+                    </op:ObjectPageSubSection>
+                    </op:subSections>
+                </op:ObjectPageSection>
+                <op:ObjectPageSection title="IT / Technical Impact" titleUppercase="false" showTitle="false">
+                    <op:subSections>
+                    <op:ObjectPageSubSection >
+                        <op:blocks>
+                            <core:Fragment fragmentName="sce.bpcmanager.bpcform.fragments.ImpactIT" type="XML"/>
+                        </op:blocks>
+                    </op:ObjectPageSubSection>
+                    </op:subSections>
+                </op:ObjectPageSection>
+                <op:ObjectPageSection title="Project Specific" titleUppercase="false" showTitle="false">
+                    <op:subSections>
+                    <op:ObjectPageSubSection >
+                        <op:blocks>
+                            <core:Fragment fragmentName="sce.bpcmanager.bpcform.fragments.ProjectDetails" type="XML"/>
+                        </op:blocks>
+                    </op:ObjectPageSubSection>
+                    </op:subSections>
+                </op:ObjectPageSection>
+            </op:sections>
+    </op:ObjectPageLayout>
+</core:FragmentDefinition>

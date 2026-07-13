@@ -1,6 +1,6 @@
 StepID,RoleFrom_RoleID,RoleTo_RoleID,Action_ActionID,CheckStatus_code,ValidateData,LeaveDb
 1,REQUESTER,REQUESTER,SAVE,,false,false
-2,REQUESTER,REQUESTER,COMPLETE,APPROVED,false,true,
+2,REQUESTER,REQUESTER,COMPLETE,APPROVED,false,true
 3,REQUESTER,TGB,SUBMIT,,true,true
 4,TGB,REQUESTER,REJECT,,false,true
 5,TGB,REQUESTER,APPROVE,,true,true

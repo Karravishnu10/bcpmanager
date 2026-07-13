@@ -1,1 +1,4 @@
-StatusID,Role_RoleID,FormStatus_code,Editable
+StatusID,Role_RoleID,WorkflowStatus_code,Editable
+1,REQUESTER,DRAFT,true
+2,TGB,SUBMITTED,true
+3,NGL,APPROVED,false
